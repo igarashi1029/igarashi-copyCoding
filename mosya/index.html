@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+    
+<head>
+    <meta charset="utf-8">
+    <title>Profile</title>
+    
+    <!--検索結果に表示される文章の設定-->
+    <meta name="課題1" content="課題1のコピーコーディング">
+    
+    <!--スマホ表示の指示　"width=device-width"表示領域の幅をデバイスの画面幅に合わせる　　
+    "initial-scale=1"ページを開いた時のズーム倍率を1(等倍)にする"-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--ファビコン設定-->
+    <link rel="shortcut icon" href="img/favicon.ico">
+
+    <!--ブラウザのデフォルトCSSリセット-->
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <!--自分のCSSを読み込み-->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <!--ヘッダー（ページ上部）であることを示す　id:CSSでスタイルを適用するためのIDを設定
+    class:複数の要素に共通デザインを適用-->
+    <header id="header" class="wrapper">
+        
+        <!--h1:見出しタグ　a href:リンクタグ（今回はlogo画像にindex.htmlのリンクを埋め込み）-->
+        <h1 class="site-title"><a href="index.html"><img src="img/logo.svg" alt="Profile"></a>
+        </h1>
+
+        <!--ナビゲーションリンクのグループ作成-->
+        <nav>
+            <!--ulでliをリスト化（箇条書き）-->
+             <ul>
+                <!--AboutとBicycleにリンクを作成-->
+                <li><a href="#about">About</a></li>
+                <li><a href="#bicycle">Bicycle</a></li>
+             </ul>
+        </nav>
+
+    </header>
+
+     <main>
+        <!--divでコンテナを作成-->
+        <div id="mainvisual">
+            <img src="img/mainvisual.jpeg" alt="メインビジュアルである自転車の画像">
+        </div>
+        
+        <!--セマンティックタグ（section）でページをテーマごとに分割するセクションを追加-->
+        <section id="about" class="wrapper">
+            <h2 class="section-title">About</h2>
+            <div class="content">
+                <img src="img/about.jpeg" alt="テキストテキストテキスト">
+                <div class="text">
+                    <h3 class="content-title">KAKERU MIYAICHI</h3>
+                    <!--pでテキストをブロック化-->
+                    <p>
+                        テキストテキストテキストテキストテキストテキストテキスト<br>
+                        テキストテキストテキストテキストテキストテキストテキスト<br>
+                        テキストテキストテキストテキストテキストテキストテキスト
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bicycle" class="wrapper">
+            <h2 class="section-title">Bicycle</h2>
+            <ul>
+                <li>
+                    <img src="img/bicycle1.jpeg" alt="テキストテキストテキスト">
+                    <h3 class="content-title">タイトルタイトル</h3>
+                    <p>テキストテキストテキスト</p>
+                </li>
+                <li>
+                    <img src="img/bicycle2.jpeg" alt="テキストテキストテキスト">
+                    <h3 class="content-title">タイトルタイトル</h3>
+                    <p>テキストテキストテキスト</p>
+                </li>
+                <li>
+                    <img src="img/bicycle3.jpeg" alt="テキストテキストテキスト">
+                    <h3 class="content-title">タイトルタイトル</h3>
+                    <p>テキストテキストテキスト</p>
+                </li>
+            </ul>
+        </section>
+     </main>
+    
+    <footer id="footer">
+        <!--&copy;で著作権や制作年を表示-->
+        <p>&copy; 2025 Profile</p>
+    </footer>
+
+</body>
+
+</html>

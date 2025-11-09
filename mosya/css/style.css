@@ -1,0 +1,181 @@
+@charset "UTF-8";/*文字エンコーディング指定*/
+
+html {
+  font-size: 100%;
+}
+
+body {
+  color: #383e45;
+  font-size: 0.9rem;
+}
+
+/*a(リンクタグ)の文字装飾（デフォルトはリンクに下線がある）を解除*/
+a {
+  text-decoration: none;
+}
+
+/*すべての画像要素の最大の幅を、その画像が配置されている親要素の幅の100%に制限する*/
+img {
+  max-width: 100%;
+}
+
+/*既定のリストマーカー（黒丸、数字など）を削除*/
+li {
+  list-style: none;
+}
+
+/*site-titleにスタイルを適用*/
+.site-title {
+  width: 120px; /*width：幅120px*/
+  line-height: 1px; /*line-height：行の高さ1px*/
+  padding: 10px 0; /*padding:内側の余白　上下10px 左右0px*/
+}
+
+/*site-titleの画像全体に当たり判定を持たせるためインライン要素からブロック要素に変換*/
+.site-title a {
+  display: block;
+}
+
+/*section-titleにスタイル適用*/
+.section-title {
+  display: inline-block; /*インライン要素のように配置しつつ、ブロック要素のように幅や高さを設定可能にする*/
+  font-size: 2rem;
+  text-align: center; /*テキストを中央揃え*/
+  margin-bottom: 60px; /*外側の余白（マージン）を設ける*/
+  border-bottom: solid 1px #383e45; /*下側に実線（solid）太さ1px　#383e45の罫線を引く*/
+}
+
+/*content-titleにスタイルを適用*/
+.content-title {
+  font-size: 1rem;
+  margin: 10px 0;
+}
+
+/*wrapperにスタイルを適用*/
+.wrapper {
+  max-width: 960px; /*最大幅を 960pxに制限*/
+  margin: 0 auto 100px auto; /*外側の余白（マージン）を設定　autoで余白を上下左右均等に配置＝中央にくるようになる*/
+  padding: 0 4%; /*内側の余白を設定　上下0　左右4％*/
+  text-align: center; /*インラインコンテンツを中央揃え*/
+}
+
+/*-------------------------------------------
+id="header"にスタイルを適用
+-------------------------------------------*/
+#header {
+  display: flex; /*Flexboxコンテナとして定義　ロゴやナビゲーションメニューなどのヘッダー内の要素が自動的に横並びになる*/
+  justify-content: space-between; /*Flexアイテムを両端にアイテムを寄せ、アイテム間のスペースを均等に空ける
+  ヘッダーの左端にロゴ、右端にナビゲーションメニューを配置し、その間に最大のスペースを空ける*/
+  align-items: center; /*Flexアイテムを垂直方向の中央に揃える*/
+  margin: 0 auto;
+}
+
+#header ul {
+  display: flex;
+  padding: 10px 0;
+}
+
+#header li {
+  margin-left: 30px; /*#header ul {display: flex;　で横並びにしたがくっついているため余白を左側に30px追加*/
+}
+
+#header li a {
+  color: #24292e; /*li aのカラー指定*/
+}
+
+#header li a:hover {
+  opacity: 0.7; /*ヘッダー内のリンクにマウスカーソルが重なったときに、要素の不透明度（透明度）を 70% にする*/
+}
+
+/*-------------------------------------------
+mainvisualにスタイルを適用
+-------------------------------------------*/
+#mainvisual {
+  margin-bottom: 80px; /*領域の下側に 80ピクセルの外側の余白（マージン）を設ける*/
+}
+
+#mainvisual img {
+  width: 100%;
+  max-width: 1920px;
+  height: 600px; /*高さ固定*/
+  object-fit: cover; /*縦横比を保ったまま領域全体を覆うように画像を拡大・縮小　はみ出した部分は切り取る*/
+}
+
+/*-------------------------------------------
+Aboutにスタイルを適用
+-------------------------------------------*/
+#about .content {
+  display: flex;
+  justify-content: center; /*すべてのアイテムを主軸の中央にまとめて配置*/
+  align-items: center; /*すべてのアイテムを交差軸の中央に揃える*/
+}
+
+#about img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%; /*画像を円で表示させる*/
+  margin-right: 30px;
+}
+
+#about .text {
+  text-align: left; /*要素内のインラインコンテンツ（テキスト）を左揃えにする*/
+}
+
+/*-------------------------------------------
+Bicycleにスタイルを適用
+-------------------------------------------*/
+#bicycle ul {
+  display: flex; /*リスト内の各リスト項目（<li>）が横並びにする*/
+  justify-content: space-between; /*リストの両端にアイテムを寄せ、アイテム間のスペースを均等に空ける*/
+}
+
+#bicycle li {
+  width: 32%; /*リスト項目（<li>）の幅を、その親要素（<ul>）の幅の32%に設定*/
+}
+
+/*-------------------------------------------
+footerにスタイルを適用
+-------------------------------------------*/
+#footer {
+  font-size: 0.5rem;
+  padding: 10px 0;
+  text-align: center;
+}
+
+/*-------------------------------------------
+レスポンシブデザイン
+-------------------------------------------*/
+@media screen and (max-width: 600px) {
+
+  /*-------------------------------------------
+  Mainvisual
+  -------------------------------------------*/
+  #mainvisual img {
+    height: calc(55vh - 10px); /*画像の高さ設定　calc() 関数で「画面の高さ（100%）-60ピクセル」の値を適用
+    ヘッダーの裏に画像が隠れるのを防ぐ*/
+    
+  }
+
+  /*-------------------------------------------
+  About
+  -------------------------------------------*/
+  #about .content {
+    flex-direction: column; /*デフォルトの横並びを上書きし、縦に並べ替え*/
+  }
+
+  #about img {
+    margin-right: 0; /*右側に作っていた余白をリセット*/
+  }
+
+  /*-------------------------------------------
+  Bicycle
+  -------------------------------------------*/
+  #bicycle ul {
+    flex-direction: column; /*デフォルトの横並びを上書きし、縦に並べ替え*/
+  }
+
+  #bicycle li {
+    width: 100%; /*リスト項目（<li>）の幅を、親要素（<ul>）の幅の100%に設定*/
+    margin-bottom: 30px; /*各リスト項目の下側**に 30ピクセルの外側の余白（マージン）を設ける*/
+  }
+}
